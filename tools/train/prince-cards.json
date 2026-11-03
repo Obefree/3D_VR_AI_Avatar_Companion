@@ -6,7 +6,9 @@
     "appearance": {
       "notes": "маленький, светлые волосы, плащ",
       "hair": "#f0d080",
-      "clothes": "#5a7ab8"
+      "clothes": "#5a7ab8",
+      "skin": "#f0c4a0",
+      "heightMeters": 1.36
     },
     "species": "human-child",
     "zone": "Планета принца",
@@ -19,7 +21,9 @@
     "appearance": {
       "notes": "рыжий лис",
       "hair": "#d4782a",
-      "clothes": "#8a4a18"
+      "clothes": "#8a4a18",
+      "skin": "#e8a070",
+      "heightMeters": 1.42
     },
     "species": "fox",
     "zone": "Планета лиса",
@@ -32,7 +36,9 @@
     "appearance": {
       "notes": "алая роза",
       "hair": "#e04560",
-      "clothes": "#f3ece3"
+      "clothes": "#f3ece3",
+      "skin": "#f3cfc0",
+      "heightMeters": 1.5
     },
     "species": "rose",
     "zone": "Клумба на планете принца",
@@ -45,7 +51,9 @@
     "appearance": {
       "notes": "лётчик в кожанке",
       "hair": "#3a3028",
-      "clothes": "#2a3540"
+      "clothes": "#2a3540",
+      "skin": "#d8b090",
+      "heightMeters": 1.74
     },
     "species": "human",
     "zone": "Пустыня у колодца",
@@ -58,7 +66,9 @@
     "appearance": {
       "notes": "король на крошечном троне",
       "clothes": "#8a6a28",
-      "hair": "#d8c4a0"
+      "hair": "#d8c4a0",
+      "skin": "#e8c4a0",
+      "heightMeters": 1.8
     },
     "species": "human",
     "zone": "Планета короля",
@@ -71,7 +81,9 @@
     "appearance": {
       "notes": "фонарщик в рабочей куртке",
       "hair": "#2a2a28",
-      "clothes": "#3a4555"
+      "clothes": "#3a4555",
+      "skin": "#d4b090",
+      "heightMeters": 1.6
     },
     "species": "human",
     "zone": "Планета фонарщика",

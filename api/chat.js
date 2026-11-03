@@ -635,6 +635,7 @@ async function generateOllama(system, prompt, options = {}) {
     const payload = {
       model,
       stream: false,
+      think: false,
       keep_alive: -1,
       messages: [
         { role: 'system', content: system },

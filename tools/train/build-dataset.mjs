@@ -109,8 +109,9 @@ const messages = bake.map((r) => (
 )).join('\n\n');
 
 const modelfile = `# Nova acting model — living roles, not card recitation.
-# Base: qwen2.5:7b. Create: ollama create nova-prince -f tools/train/Modelfile
-FROM qwen2.5:7b
+# Base: qwen3:8b. Create: ollama create nova-prince -f tools/train/Modelfile
+# Callers must send think:false — with thinking on, the short num_predict is spent on reasoning and the reply is empty.
+FROM qwen3:8b
 
 PARAMETER temperature 0.62
 PARAMETER num_ctx 2048
