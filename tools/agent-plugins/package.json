@@ -1,0 +1,5 @@
+{
+  "name": "nova-agent-plugins",
+  "private": true,
+  "type": "module"
+}

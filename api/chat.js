@@ -8,6 +8,8 @@ import WordExtractor from 'word-extractor';
 import { extractText as extractPdfText } from 'unpdf';
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
 
+import { getTalkModel, runLlmAgent, snapshotAgent, runAgentTool } from './llm-agent.mjs';
+
 import {
   parseScenario,
   guessCharactersFromText,
@@ -631,7 +633,7 @@ async function generateOllama(system, prompt, options = {}) {
   ollamaBusy += 1;
   try {
     await resolveOllamaModel();
-    const model = options.model || resolvedOllamaModel || OLLAMA_MODEL;
+    const model = options.model || getTalkModel() || resolvedOllamaModel || OLLAMA_MODEL;
     const payload = {
       model,
       stream: false,
@@ -1149,6 +1151,63 @@ if (isMain) {
           res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
         }
         res.end(JSON.stringify({ ok: false, error: error?.message || 'Parse failed' }));
+      }
+      return;
+    }
+    if (url.pathname === '/api/agent/tool' || url.pathname === '/api/agent/tool/') {
+      if (req.method !== 'POST') {
+        res.writeHead(405, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: 'POST only' }));
+        return;
+      }
+      try {
+        const body = await readBody(req, 200_000);
+        const name = String(body?.name || '').trim();
+        if (!name) throw new Error('Нужно name инструмента.');
+        const result = await runAgentTool(name, body?.args || {});
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify(result));
+      } catch (error) {
+        if (!res.headersSent) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        }
+        res.end(JSON.stringify({ ok: false, error: error?.message || 'Tool failed' }));
+      }
+      return;
+    }
+    if (url.pathname === '/api/agent' || url.pathname === '/api/agent/') {
+      if (req.method === 'GET') {
+        try {
+          const snap = await snapshotAgent();
+          res.writeHead(snap.ok ? 200 : 503, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify(snap));
+        } catch (error) {
+          res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ ok: false, error: error?.message || 'Agent snapshot failed' }));
+        }
+        return;
+      }
+      if (req.method !== 'POST') {
+        res.writeHead(405, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: 'GET or POST' }));
+        return;
+      }
+      try {
+        const body = await readBody(req, 200_000);
+        const result = await runLlmAgent({
+          message: body?.message,
+          history: body?.history,
+          profile: body?.profile,
+          verifiedOnly: body?.verifiedOnly,
+          noStubs: body?.noStubs,
+        });
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify(result));
+      } catch (error) {
+        if (!res.headersSent) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        }
+        res.end(JSON.stringify({ ok: false, error: error?.message || 'Agent failed' }));
       }
       return;
     }

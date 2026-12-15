@@ -3,3 +3,5 @@
 .vercel
 node_modules
 .DS_Store
+.local/
+tools/train/home-dataset.jsonl

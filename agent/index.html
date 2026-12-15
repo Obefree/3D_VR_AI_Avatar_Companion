@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Стол qwen3 — Nova</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin:0; font: 14px/1.45 system-ui, sans-serif; background:#0b1018; color:#e8eef6; }
+      header { display:flex; gap:12px; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid #243044; background:#101826; }
+      header h1 { margin:0; font-size:15px; font-weight:650; }
+      header a { color:#9ec1ff; }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 12px 16px 20px; }
+      #meta { color:#8fa3bb; font-size:13px; min-height:1.3em; margin: 8px 0; }
+      .agents { display:flex; flex-wrap:wrap; gap:6px; margin: 8px 0; }
+      .agents button { border:1px solid #31425a; background:#151d2a; color:#e8eef6; border-radius:8px; padding:6px 10px; cursor:pointer; font:inherit; }
+      .agents button.on { background:#2d6cdf; border-color:#2d6cdf; color:#fff; }
+      .access { display:flex; flex-wrap:wrap; gap:6px; margin: 8px 0 12px; }
+      .chip { font-size:11px; letter-spacing:.03em; text-transform:uppercase; padding:3px 8px; border-radius:999px; border:1px solid #31425a; color:#8fa3bb; }
+      .chip.on { color:#b7f0c2; border-color:#2f6a45; background:#10241a; }
+      .chip.off { color:#c98a8a; border-color:#5a3131; }
+      .policy { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin: 6px 0 10px; }
+      label { font:inherit; color:#e8eef6; }
+      .grid { display:grid; grid-template-columns: 1.2fr 0.8fr; gap:12px; }
+      @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+      .panel { border:1px solid #31425a; border-radius:10px; background:#101826; min-height: 42vh; display:flex; flex-direction:column; }
+      .panel h2 { margin:0; padding:8px 12px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#8fa3bb; border-bottom:1px solid #243044; }
+      #log, #console { flex:1; overflow:auto; padding:10px; display:flex; flex-direction:column; gap:8px; min-height: 36vh; }
+      #console { font: 12px/1.4 ui-monospace, Consolas, monospace; white-space: pre-wrap; color:#c9e4c4; }
+      .bubble { padding:8px 10px; border-radius:10px; border:1px solid #31425a; background:#151d2a; max-width: 94%; }
+      .bubble.user { align-self:flex-end; background:#1a2c48; border-color:#3d5a88; }
+      .bubble .who { display:block; font-size:11px; letter-spacing:.04em; text-transform:uppercase; color:#8fa3bb; margin-bottom:4px; }
+      .tools { font-size:12px; color:#9ec1ff; margin-top:6px; }
+      .row { display:flex; gap:8px; padding:8px; border-top:1px solid #243044; }
+      textarea, input, select { background:#151d2a; color:#e8eef6; border:1px solid #31425a; border-radius:8px; padding:8px 10px; font:inherit; }
+      textarea { flex:1; min-height: 64px; resize:vertical; }
+      #cmd { flex:1; font: 13px ui-monospace, Consolas, monospace; }
+      button.go { border:1px solid #3d5270; background:#2d6cdf; color:#fff; border-radius:8px; padding:8px 14px; cursor:pointer; font:inherit; }
+      button.go:disabled { opacity:.5; cursor:wait; }
+      .hint { color:#8fa3bb; font-size:13px; margin: 0 0 8px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Стол — qwen3:8b</h1>
+      <span>
+        <a href="/scenario/">мастерская</a>
+        ·
+        <a href="/">сцена</a>
+      </span>
+    </header>
+    <div class="wrap">
+      <p class="hint">Пакет как у Cursor: grep / read / edit / write / glob / terminal / git / web. Картинки и видео из промпта — нет. Голос — на сцене, не здесь.</p>
+      <p id="meta">Спрашиваю Ollama…</p>
+      <div id="agents" class="agents"></div>
+      <div id="access" class="access"></div>
+      <div class="policy">
+        <label><input id="verified" type="checkbox" checked /> только проверенное</label>
+        <label><input id="nostubs" type="checkbox" checked /> без заглушек</label>
+      </div>
+      <div class="grid">
+        <section class="panel">
+          <h2>Чат агента</h2>
+          <div id="log"></div>
+          <div class="row">
+            <textarea id="input" placeholder="Спроси агента. Он сам вызовет terminal / inspect_file / git / web."></textarea>
+            <button class="go" id="send" type="button">Спросить</button>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>Консоль PowerShell</h2>
+          <div id="console">Готова. Команды идут на этот ПК, не в модель.</div>
+          <div class="row">
+            <select id="cwd">
+              <option value="root">Nova</option>
+              <option value="github">GitHub</option>
+              <option value="work">.local/work</option>
+              <option value="plugins">plugins</option>
+            </select>
+            <input id="cmd" type="text" placeholder="ollama list" />
+            <button class="go" id="run" type="button">Run</button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="./app.js?v=desk3"></script>
+  </body>
+</html>

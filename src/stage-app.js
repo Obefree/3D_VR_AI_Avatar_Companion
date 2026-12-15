@@ -1572,6 +1572,7 @@ function buildUi() {
         <select id="stage-role"></select>
       </label>
       <a class="stage-workshop" href="./scenario/" target="_blank" rel="noopener">Мастерская</a>
+      <a class="stage-workshop" href="./agent/" target="_blank" rel="noopener">Агент LLM</a>
     </div>
     <div id="stage-actor-card" class="stage-actor-card"></div>
     <div class="stage-row stage-actions">
